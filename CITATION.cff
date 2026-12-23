@@ -1,0 +1,35 @@
+cff-version: 1.2.0
+message: "If you use these results or this code, please cite it as below."
+type: software
+title: "Myerson vs. Anonymous Reserve: the 3- and 4-buyer cases, settled within triangular instances"
+abstract: >-
+  Computer-assisted upper bounds on the revenue gap between Myerson's optimal
+  auction and the second-price auction with the best anonymous reserve, within
+  triangular instances: the worst ratio is exactly 2 for two buyers, lies in
+  [2.136076, 2.13608] for three buyers and in [2.159604, 2.15970] for four
+  buyers. Includes structural lemmas, a branch-and-bound prover, exact
+  rational-arithmetic certificates, and an independent verification of earlier
+  results. Produced with the assistance of an AI model (Anthropic Claude).
+authors:
+  - family-names: "Chen"
+    given-names: "Bo"
+    affiliation: "CUFE Institute for AI & Digital Finance (中央财经大学人工智能与数字财经研究中心), Central University of Finance and Economics"
+repository-code: "https://github.com/songhai-dg/myerson-ar-small-n"
+url: "https://ai2f.org.cn/"
+date-released: 2026-12-23
+license: MIT
+keywords:
+  - mechanism design
+  - auction theory
+  - Myerson auction
+  - anonymous reserve
+  - second-price auction
+  - revenue gap
+  - approximation ratio
+  - simple versus optimal mechanisms
+  - regular distributions
+  - triangular distributions
+  - computer-assisted proof
+  - branch and bound
+  - AI-assisted research
+  - econcs-bench
