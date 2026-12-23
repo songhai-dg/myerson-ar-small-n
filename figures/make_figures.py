@@ -93,7 +93,7 @@ ax.bar(range(len(vals)),vals,width=0.6,color=BLUE,zorder=2)
 for i,v in enumerate(vals): ax.text(i,v*1.35,f"{v:.2g}" if v<1e-4 else (f"{v:.5f}".rstrip("0") if v<0.01 else f"{v:.3f}"),ha="center",fontsize=9.5,color=INK)
 ax.set_yscale("log"); ax.set_ylim(5e-6,4); ax.set_xticks(range(len(vals))); ax.set_xticklabels(labels,fontsize=9.5)
 ax.set_ylabel("contribution to OPT (log scale)")
-title(ax,"Each extra buyer adds about ten times less revenue","Contributions to OPT = 2.16364 in the 9-buyer instance.\nExtrapolated, buyers beyond the 9th would add less than 2×10⁻⁶ in total.")
+title(ax,"Each extra buyer adds less, and the drop accelerates","Contributions to OPT = 2.16364 in the 9-buyer instance.\nExtrapolated, buyers beyond the 9th would add less than 2×10⁻⁶ in total.")
 fig.tight_layout(); fig.savefig(OUT+"fig4_contributions_decay.png"); plt.close(fig)
 
 # ---------- Fig 5: the n=3 branch-and-bound cover

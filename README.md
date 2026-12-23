@@ -62,9 +62,9 @@ For n = 3 this takes 155,911 boxes and under a second; for n = 4 it takes about 
 
 ## Why five buyers is where the gain stops
 
-![Each extra buyer adds about ten times less](figures/fig4_contributions_decay.png)
+![Each extra buyer adds less](figures/fig4_contributions_decay.png)
 
-In the best 9-buyer instance every atom constraint AR(v_i) = 1 is tight, and each additional buyer contributes roughly ten times less revenue than the previous one. Numerically, the optimum over triangular instances saturates at about 2.16364: 2.159606 (4 buyers), 2.163199 (5), 2.163604 (6), 2.163641 (9). Two falsification tests, random starts with very different shapes and a richer family of regular distributions with two kinks in the revenue curve, found nothing higher. This is **evidence, not proof**: the upper bound for n ≥ 5 remains open.
+In the best 9-buyer instance every atom constraint AR(v_i) = 1 is tight, and each additional buyer contributes less than the previous one, with an accelerating drop (each of the last two adds less than one eighth of its predecessor). Numerically, the optimum over triangular instances saturates at about 2.16364: 2.159606 (4 buyers), 2.163199 (5), 2.163604 (6), 2.163641 (9). Two falsification tests, random starts with very different shapes and a richer family of regular distributions with two kinks in the revenue curve, found nothing higher. This is **evidence, not proof**: the upper bound for n ≥ 5 remains open.
 
 ## How this was produced: AI-assisted research, checked by programs
 
