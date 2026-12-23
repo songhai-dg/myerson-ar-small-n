@@ -18,14 +18,14 @@ Sell one item to n buyers with independent, regular value distributions. Myerson
 | buyers n | lower bound (exact rational arithmetic) | upper bound (branch and bound) | status |
 |---|---|---|---|
 | 2 | 2 | 2 | settled (short proof in [PROOF.md](PROOF.md)) |
-| 3 | 2.136076 | **2.13608** | settled to 5 decimals; upper bound new |
-| 4 | 2.159604 | **2.15970** | settled to 4 decimals; upper bound new |
+| 3 | 2.136076 | **2.13608** | gap below 4×10⁻⁶; upper bound new |
+| 4 | 2.159604 | **2.15970** | gap below 10⁻⁴; upper bound new |
 | 5 | 2.163190 | open | numerical optimum 2.163199 |
 | 6 | 2.163595 | open | numerical optimum 2.163604 |
 | 9 | 2.163638 | open | numerical optimum 2.163641 |
 | any n (Γ itself) | ≈ 2.16364 (prior work, [mithril-logic](https://github.com/mithril-logic/anonymous-reserve-gap)) | 2.6202 (prior work, Jin et al. STOC 2019) | open |
 
-What is new here: the upper-bound column for n = 3 and n = 4, three structural lemmas used to reduce the search (Lemmas B, C, D in [PROOF.md](PROOF.md)), and an independent reproduction of every earlier numerical claim we could check.
+What is new here: the upper-bound column for n = 3 and n = 4, three structural lemmas used to reduce the search (Lemmas B, C, D, plus a remainder bound, Lemma E, in [PROOF.md](PROOF.md)), and an independent reproduction of every earlier numerical claim we could check.
 
 What is **not** new here: the lower bound ≈ 2.16364 on Γ (first published in the public repository [mithril-logic/anonymous-reserve-gap](https://github.com/mithril-logic/anonymous-reserve-gap)), the 3- and 4-buyer instances (Jin, Lu, Tang, Xiao), and Lemma A (Lemma 9 of Jin et al.). We reproduce and credit them.
 
@@ -38,6 +38,7 @@ What is **not** new here: the lower bound ≈ 2.16364 on Γ (first published in 
 * **Jin, Lu, Qi, Tang, Xiao** (arXiv 2018; STOC 2019) proved Γ ≤ 2.6202 (via the tight anonymous-pricing ratio C*).
 * **Jin, Lu, Tang, Xiao** (arXiv 2018; SIAM J. Comput. 2020) disproved the conjecture Γ = 2 with triangular instances: 2.1361 with three buyers, 2.1596 with four. They conjectured that the worst case is triangular and needs infinitely many buyers.
 * **mithril-logic/anonymous-reserve-gap** (GitHub, 2026) certified Γ ≥ 2.1636405 with an 11-buyer triangular chain.
+* **facebookresearch/atlas-lean** (GitHub, 2026): pull requests formalising in Lean the values of the specific 3- and 4-buyer instances of Jin et al. These concern the lower bounds; they do not bound all triangular instances from above.
 * The question is listed as an open problem in **econcs-bench**, the benchmark of the EC 2026 workshop *AI-Driven Research in EconCS*: [aieconcs/econcs-bench](https://github.com/aieconcs/econcs-bench).
 
 This repository does not move the bounds on Γ. It answers a narrower question that the benchmark lists as progress: **what is the exact gap for a fixed number of buyers?**, here restricted to triangular instances.
@@ -88,6 +89,10 @@ cd src && python3 certificate_exact.py 3000000 4               # Gamma >= 2.1596
 # numerical checks of the lemmas
 pip install mpmath && python3 src/lemma_check.py && python3 src/second_derivative_check.py
 
+# numerical search (floating point; suggests instances, certifies nothing)
+pip install scipy && python3 src/search_constrained.py 4 1 20   # n = 5
+python3 src/search_two_kink.py 4 1 5                            # regular distributions beyond triangles
+
 # figures
 pip install matplotlib numpy
 DUMP=figures/boxes_n3.txt ./bnb 2 2.13608 7.35 50 0 1 1e-9 1024 "" 1 0   # box list for Fig. 5
@@ -97,7 +102,6 @@ python3 figures/make_figures.py
 ## Limitations, stated plainly
 
 * **Computer-assisted, not interval arithmetic.** The branch and bound uses IEEE double precision with 10⁻⁹ relative safety margins and sums of positive terms only. It is not a formally verified proof. Re-running it in interval arithmetic is the natural next step.
-* **One analytic bound is checked numerically, not proved**: the second-derivative bound used for the midpoint-rule remainder ([src/second_derivative_check.py](src/second_derivative_check.py); worst sampled value is 6% of the bound).
 * **Triangular instances only.** Whether triangular instances are worst-case among all regular distributions is a conjecture of Jin et al.
 * **n ≥ 5 is open.** The branch and bound did not finish for five buyers on two CPU cores; we explain why in [RESULTS.md](RESULTS.md).
 * **No human referee** has reviewed this work yet. Issues and corrections are welcome.

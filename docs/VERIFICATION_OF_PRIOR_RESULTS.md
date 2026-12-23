@@ -12,7 +12,7 @@ Part of the value of this repository is that it independently re-computes earlie
 | best reserve at an atom (Lemma 9) | Jin, Lu, Tang, Xiao, SICOMP 2020 | derivative formula re-derived; checked on 40 random instances | written proof; `src/lemma_check.py` | yes |
 | Γ ≥ 2.1636405 with an 11-buyer chain | mithril-logic/anonymous-reserve-gap (GitHub, 2026) | 9-buyer instance certified at 2.163638; optimizer limit 2.163641 | exact certificate; constrained optimization | yes |
 | chain values 2.163199 (5 buyers), 2.163604 (6) | mithril-logic/anonymous-reserve-gap | 2.163199 and 2.163604 | constrained optimization from random starts | yes, to all printed digits |
-| 5-buyer certificate 2.16310706 | public PR credited by mithril-logic | 5-buyer instance certified at 2.163190 | exact certificate | consistent (ours is a different, slightly better 5-buyer instance) |
+| 5-buyer certificate 2.16310706 (recomputed by mithril-logic as 2.16309683) | public PR credited by mithril-logic | 5-buyer instance certified at 2.163190 | exact certificate | consistent (ours is a different, slightly better 5-buyer instance) |
 
 ## Notes on each check
 

@@ -52,11 +52,19 @@ and the right side is the ratio of the instance in which buyer 0 is replaced by 
 
 By Lemmas B and C, Γ_n is the supremum of (1 + S)/max(1, A_1, …, A_{n−1}) over the 2n − 3 parameters (v_1, a_1, …, v_{n−2}, a_{n−2}, w).
 
+**Lemma E (remainder bound).** Let f(t) = P[X_2 > t] for K independent buyers with CDFs t/(t + a_j) at t. Then f''(t) ≥ −K(K−1)/(16 t²).
+
+*Proof.* Put u_j = a_j/(t + a_j) = P[X_j > t], s = ln t, and let N be a sum of independent Bernoulli(u_j), so f = P[N ≥ 2]. Then du_j/ds = −u_j(1 − u_j) and ∂f/∂u_j = P[N_{−j} = 1], where N_{−j} omits buyer j. Hence f_s = −Σ_j u_j(1−u_j) P[N_{−j} = 1]. Since d/ds[−u_j(1−u_j)] = u_j(1−u_j)(1−2u_j) and ∂P[N_{−j} = 1]/∂u_i = P[N_{−ij} = 0] − P[N_{−ij} = 1],
+
+t² f'' = f_ss − f_s = Σ_j u_j(1−u_j)(2−2u_j) P[N_{−j} = 1] + Σ_{i≠j} u_i(1−u_i) u_j(1−u_j) (P[N_{−ij} = 0] − P[N_{−ij} = 1]).
+
+The first sum is non-negative. In the second there are K(K−1) ordered pairs, each at least −(1/4)(1/4). ∎
+
 ## Branch and bound
 
 Coordinates x = v/(1+v), y = a/(1+a) map the parameter space to a unit cube; ∞ maps to 1. For a box:
 
-1. **Lower bound on AR.** By Lemma D, AR of every instance in the box is at least L, the AR of the lower-corner instance. L is computed from Lemma A, with integrals bounded below by the midpoint rule minus its remainder, using f''(t) ≥ −K(K−1)/(16 t²) for f(t) = P[X_2 > t] with K active buyers, or by right-endpoint sums (f is decreasing).
+1. **Lower bound on AR.** By Lemma D, AR of every instance in the box is at least L, the AR of the lower-corner instance. L is computed from Lemma A, with integrals bounded below by the midpoint rule minus its remainder, using f''(t) ≥ −K(K−1)/(16 t²) (Lemma E) for f(t) = P[X_2 > t] with K active buyers, or by right-endpoint sums (f is decreasing).
 2. **The last buyer.** w is not split. It is swept downward; on [w', w''] the AR is at least max(L, Ψ(w')), where Ψ(w) = w + ∫_w^∞ P[X_2 > t] dt is increasing, and w'' bounds the buyer's contribution.
 3. **Upper bound on OPT.** Either 1/L' + Σ_k s̄_{k−1} min(c̄_k / L', 1) (using v_k q_k ≤ AR), or the exact supremum of OPT over the box (OPT is monotone in each coordinate, so the supremum is reached at a computable corner).
 4. **Induction at infinity.** Dropping buyer 0 leaves a triangular instance with n − 1 buyers, so OPT/AR ≤ 1/AR + Γ_{n−1}. A box with L ≥ 1/(target − Γ_{n−1}) is certified.
@@ -70,7 +78,6 @@ A box whose bound is at most the target is certified; otherwise it is split.
 ## Limitations
 
 * Floating point: the branch and bound uses IEEE double precision with relative safety margins of 10^-9 on every comparison and computes probabilities as sums of positive terms. It does not use interval arithmetic with directed rounding, and it is not formally verified.
-* The second-derivative bound in step 1 is checked numerically (`src/second_derivative_check.py`; the worst sampled value is about 6% of the bound) but is not proved here.
 * No human referee has checked this work.
 * The results concern triangular instances only. Whether triangular instances are worst-case among regular distributions is a conjecture of Jin et al.
 

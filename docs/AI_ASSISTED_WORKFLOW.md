@@ -93,5 +93,5 @@ If you want to audit this work, these are the points where an error would matter
 
 1. the proof of Lemma B (reduction of the top buyer) and Lemma C (reduction of the bottom buyer) in `PROOF.md`;
 2. the induction step at infinity in the branch and bound (`L0` in `src/branch_and_bound.c`);
-3. the second-derivative bound used for the midpoint-rule remainder, which is checked numerically but not proved;
+3. Lemma E (the second-derivative bound used for the midpoint-rule remainder). The first public version only checked it numerically; the proof was added on 2026-12-23;
 4. floating-point safety: a re-implementation in interval arithmetic would settle it.

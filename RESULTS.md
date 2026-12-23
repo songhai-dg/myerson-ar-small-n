@@ -54,8 +54,18 @@ python3 certificate_exact.py 3000000 4    # Gamma >= 2.159604
 
 ```
 python3 src/lemma_check.py               # Lemmas A, C and the recursion on random instances: violations: 0
-python3 src/second_derivative_check.py   # bound used for the midpoint remainder
+python3 src/second_derivative_check.py   # Lemma E (midpoint remainder): bound and identity
 ```
+
+## Numerical search
+
+```
+cd src
+python3 search_constrained.py 4 1 20     # n = 5; writes c4_1.txt
+python3 search_two_kink.py 4 1 5         # two-kink regular distributions, started at start_n9.txt
+```
+
+These floating-point searches produce the "numerical optimum" figures for n ≥ 5. They suggest instances and certify nothing.
 
 ## n = 5
 
