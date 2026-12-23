@@ -29,7 +29,7 @@ for n,lo,hi in proved:
 ax.set_xlim(1.5,13.6); ax.set_ylim(1.975,2.185); ax.set_xticks([2,3,4,5,6,7,8,9,10,11,12,13])
 ax.set_xlabel("number of buyers n"); ax.set_ylabel("sup OPT / AR over triangular instances")
 ax.legend(loc="lower right",frameon=False,fontsize=9.5)
-title(ax,"Within triangular instances, n = 3 and n = 4 are now settled","Blue: value proved here (the upper bounds are new). Orange: numerical only.\nThe overall upper bound on Γ, 2.6202, is far above this scale.")
+title(ax,"Within triangular instances, n = 3 and n = 4 are now pinned to within 10⁻⁴","Blue: value proved here (the upper bounds are new). Orange: numerical only.\nThe overall upper bound on Γ, 2.6202, is far above this scale.")
 fig.tight_layout(); fig.savefig(OUT+"fig1_ratio_by_buyers.png"); plt.close(fig)
 
 # ---------- Fig 2: history of the bounds on Gamma
