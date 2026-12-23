@@ -42,7 +42,7 @@ def steps(pts,end=2027.0):
     return xs,ys
 x,y=steps(hi); ax.plot(x,y,color=ORANGE,lw=2); x2,y2=steps(lo); ax.plot(x2,y2,color=BLUE,lw=2)
 ax.fill_between([2018,2027],[2.16364 if False else 2.1596]*2,[2.6202]*2,color=GRID,alpha=.0)
-for (xx,yy,t,dy) in [(2009,4.0,"4  Hartline & Roughgarden (EC 2009)",-14),(2015,np.e,"e ≈ 2.718  Alaei et al. (arXiv 2015)",8),(2018,2.6202,"2.6202  Jin, Lu, Qi, Tang, Xiao (arXiv 2018)",8)]:
+for (xx,yy,t,dy) in [(2009,4.0,"4  Hartline & Roughgarden",-14),(2015,np.e,"e ≈ 2.718  Alaei et al. (arXiv 2015)",8),(2018,2.6202,"2.6202  Jin, Lu, Qi, Tang, Xiao (arXiv 2018)",8)]:
     ax.plot(xx,yy,"o",color=ORANGE,ms=7,mec="white",mew=1.5); ax.annotate(t,(xx,yy),xytext=(6,dy),textcoords="offset points",fontsize=9.5,color=INK)
 for (xx,yy,t,dy) in [(2009,2.0,"2  Hartline & Roughgarden (EC 2009)",8),(2018,2.1596,"2.1596  Jin, Lu, Tang, Xiao (arXiv 2018)",8),(2026,2.16364,"2.16364  mithril-logic (GitHub 2026)",-17)]:
     ax.plot(xx,yy,"o",color=BLUE,ms=7,mec="white",mew=1.5); ax.annotate(t,(xx,yy),xytext=(-6 if xx==2026 else 6,dy),textcoords="offset points",fontsize=9.5,color=INK,ha="right" if xx==2026 else "left")
