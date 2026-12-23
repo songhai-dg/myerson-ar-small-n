@@ -51,7 +51,7 @@ ax.text(2009,1.90,"lower bound",color=BLUE,ha="left",fontsize=10,fontweight="sem
 ax.annotate("open gap ≈ 0.46",xy=(2025.1,2.38),ha="right",fontsize=10.5,color=INK2)
 ax.annotate("",xy=(2025.4,2.615),xytext=(2025.4,2.17),arrowprops=dict(arrowstyle="<->",color=INK2,lw=1))
 ax.set_xlim(2008,2027.2); ax.set_ylim(1.82,4.2); ax.set_xticks(range(2009,2028,2)); ax.set_xlabel("year the bound first appeared"); ax.set_ylabel("bound on Γ = sup OPT / AR")
-title(ax,"Known bounds on the Myerson vs. anonymous-reserve gap Γ","This repository does not move these bounds; it settles the small-n cases inside triangular instances (Fig. 1).")
+title(ax,"Known bounds on the Myerson vs. anonymous-reserve gap Γ","This repository does not move these bounds; it settles the small-n cases inside triangular instances.")
 fig.tight_layout(); fig.savefig(OUT+"fig2_history_of_bounds.png"); plt.close(fig)
 
 # ---------- instance for Figs 3-4
